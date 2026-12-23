@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment & secrets — NEVER commit real credentials
+.env
+.env.local
+.env.*.local
+
+# Deployment & OS
+.vercel/
+.DS_Store
+*.log
+.vercel

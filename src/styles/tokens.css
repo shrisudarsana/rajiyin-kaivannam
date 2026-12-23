@@ -1,0 +1,58 @@
+:root {
+  /* Core Tamil Heritage Palette */
+  --ivory: #f7f1e7;
+  --ivory-soft: #fbf7f0;
+  --ivory-card: #fcf9f4;
+  --ivory-deep: #ede3d3;
+  --ivory-border: #e1d4c0;
+
+  --maroon: #702c38;
+  --maroon-deep: #542029;
+  --maroon-soft: rgba(112, 44, 56, 0.08);
+  --maroon-border: rgba(112, 44, 56, 0.18);
+
+  --gold: #c49a58;
+  --gold-deep: #a47c3e;
+  --gold-soft: rgba(196, 154, 88, 0.18);
+  --gold-border: rgba(196, 154, 88, 0.42);
+  --gold-light: #e0c38e;
+
+  --peacock: #285c50;
+  --peacock-deep: #1e463d;
+  --peacock-soft: rgba(40, 92, 80, 0.1);
+
+  --charcoal: #292723;
+  --charcoal-soft: #433f39;
+  --charcoal-muted: #625b51;
+  --charcoal-faint: #7d7569;
+
+  /* Typography */
+  --font-tamil: 'Noto Serif Tamil', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --container-wide: 1380px;
+  --nav-height: 82px;
+  --section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Restrained Gallery Elevation */
+  --shadow-frame: 0 18px 45px -24px rgba(41, 39, 35, 0.24),
+    0 2px 10px -4px rgba(41, 39, 35, 0.08);
+  --shadow-card: 0 12px 32px -22px rgba(41, 39, 35, 0.22);
+  --shadow-card-hover: 0 24px 48px -26px rgba(41, 39, 35, 0.32);
+
+  /* Transitions */
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-base: 320ms;
+  --duration-slow: 520ms;
+}
