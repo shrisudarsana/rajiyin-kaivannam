@@ -1,30 +1,50 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
+import type { PublicRoute } from '../lib/router';
 import { KolamDiamondMark, KolamDivider } from './KolamMotif';
+
+interface DedicationSectionProps {
+  isStandalonePage?: boolean;
+  onNavigate?: (route: PublicRoute) => void;
+}
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export const DedicationSection: React.FC = () => {
+export const DedicationSection: React.FC<DedicationSectionProps> = ({
+  isStandalonePage = false,
+  onNavigate,
+}) => {
   return (
-    <section id="rajiyin-kaivannam" className="dedication-section">
+    <section
+      id="rajiyin-kaivannam"
+      className={`dedication-section ${isStandalonePage ? 'dedication-section--page' : ''}`}
+    >
       <div className="container-wide dedication-grid dedication-grid--centered">
         <motion.div
           className="dedication-copy"
           initial={{ opacity: 0.9, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
           <div className="section-kicker">
             <KolamDiamondMark size={14} className="hero-kicker-icon" />
-            <span className="ui-label">Dedication</span>
+            <span className="ui-label">
+              {isStandalonePage ? 'A Dedication to Amma' : 'Dedication'}
+            </span>
           </div>
 
           <p className="section-tamil-sub tamil-text">அர்ப்பணிப்பு</p>
 
-          <h2 className="dedication-heading">
-            Behind Every Colour, There Is a Story.
-          </h2>
+          {isStandalonePage ? (
+            <h1 className="dedication-heading">
+              Behind Every Colour, There Is a Story.
+            </h1>
+          ) : (
+            <h2 className="dedication-heading">
+              Behind Every Colour, There Is a Story.
+            </h2>
+          )}
 
           <KolamDivider className="dedication-divider" />
 
@@ -55,6 +75,32 @@ export const DedicationSection: React.FC = () => {
               </p>
             </div>
           </div>
+
+          {isStandalonePage && onNavigate && (
+            <div className="dedication-page-nav">
+              <a
+                href="/"
+                className="btn-secondary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/');
+                }}
+              >
+                <ArrowLeft size={14} strokeWidth={1.8} />
+                <span>Home</span>
+              </a>
+              <a
+                href="/explore"
+                className="btn-primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/explore');
+                }}
+              >
+                <span>Return to Explore</span>
+              </a>
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

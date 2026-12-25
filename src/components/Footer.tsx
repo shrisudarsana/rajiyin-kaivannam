@@ -1,19 +1,22 @@
 import React from 'react';
-import { Archive, Home } from 'lucide-react';
+import { Compass, Heart, Home } from 'lucide-react';
+import type { PublicRoute } from '../lib/router';
 import { KolamDiamondMark, KolamDivider } from './KolamMotif';
 
+interface FooterProps {
+  onNavigate: (route: PublicRoute) => void;
+}
+
 const FOOTER_LINKS = [
-  { id: 'home', label: 'Home', href: '#home', icon: Home },
-  { id: 'margazhi', label: 'Margazhi Collections', href: '#margazhi', icon: Archive },
+  { route: '/' as PublicRoute, label: 'Home', icon: Home },
+  { route: '/explore' as PublicRoute, label: 'Explore', icon: Compass },
+  { route: '/dedication' as PublicRoute, label: 'Dedication', icon: Heart },
 ] as const;
 
-export const Footer: React.FC = () => {
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, route: PublicRoute) => {
     e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.history.replaceState(null, '', `#${id}`);
+    onNavigate(route);
   };
 
   return (
@@ -37,10 +40,10 @@ export const Footer: React.FC = () => {
             const Icon = link.icon;
             return (
               <a
-                key={link.href}
-                href={link.href}
+                key={link.route}
+                href={link.route}
                 className="footer-link"
-                onClick={(e) => handleLinkClick(e, link.id)}
+                onClick={(e) => handleLinkClick(e, link.route)}
               >
                 <Icon size={13} strokeWidth={1.7} aria-hidden="true" />
                 <span>{link.label}</span>

@@ -1,17 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, Maximize2 } from 'lucide-react';
+import { ArrowRight, Maximize2 } from 'lucide-react';
+import type { PublicRoute } from '../lib/router';
 import { KOLAM_ARTWORKS, KolamArtwork } from '../data/kolams';
 import { ArtworkImage } from './ArtworkImage';
 import { KolamDiamondMark, KolamMandalaLinework } from './KolamMotif';
 
 interface HeroSectionProps {
   onSelectArtwork: (artwork: KolamArtwork) => void;
+  onNavigate: (route: PublicRoute) => void;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectArtwork }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onSelectArtwork,
+  onNavigate,
+}) => {
   const heroPlates = useMemo(
     () => KOLAM_ARTWORKS.filter((item) => item.featuredInHero),
     []
@@ -94,12 +99,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectArtwork }) => 
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
           >
-            <a href="#margazhi" className="btn-primary">
-              <span>Explore Her Creations</span>
-              <ArrowDownRight size={15} strokeWidth={2} />
+            <a
+              href="/explore"
+              className="btn-primary"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/explore');
+              }}
+            >
+              <span>Explore Rajiyin Kaivannam</span>
+              <ArrowRight size={15} strokeWidth={2} />
             </a>
-            <a href="#rajiyin-kaivannam" className="btn-secondary">
-              Her Dedication
+            <a
+              href="/dedication"
+              className="btn-secondary"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/dedication');
+              }}
+            >
+              A Dedication to Amma
             </a>
           </motion.div>
         </div>

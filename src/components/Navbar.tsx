@@ -1,21 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Archive, Home, Menu, Plus, X } from 'lucide-react';
+import { Compass, Heart, Home, Menu, Plus, X } from 'lucide-react';
+import type { PublicRoute } from '../lib/router';
 import { KolamDiamondMark } from './KolamMotif';
 
 interface NavbarProps {
+  currentRoute: PublicRoute;
+  onNavigate: (route: PublicRoute) => void;
   onAddKolam: () => void;
 }
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home', href: '#home', icon: Home },
-  { id: 'margazhi', label: 'Margazhi Collections', href: '#margazhi', icon: Archive },
+  { route: '/' as PublicRoute, label: 'Home', icon: Home },
+  { route: '/explore' as PublicRoute, label: 'Explore', icon: Compass },
+  { route: '/dedication' as PublicRoute, label: 'Dedication', icon: Heart },
 ] as const;
 
-export const Navbar: React.FC<NavbarProps> = ({ onAddKolam }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  currentRoute,
+  onNavigate,
+  onAddKolam,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('home');
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 28);
@@ -23,50 +30,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onAddKolam }) => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
-
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    id: string,
-    closeMobile = false
-  ) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    e.preventDefault();
-    setActiveSection(id);
-    if (closeMobile) {
-      setMobileOpen(false);
-      // Wait a frame so drawer layout settles before scrolling cleanly to anchor
-      requestAnimationFrame(() => {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        window.history.replaceState(null, '', `#${id}`);
-      });
-    } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `#${id}`);
-    }
-  };
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -77,14 +40,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onAddKolam }) => {
     return () => window.removeEventListener('keydown', handleKey);
   }, [mobileOpen]);
 
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    route: PublicRoute,
+    closeMobile = false
+  ) => {
+    e.preventDefault();
+    if (closeMobile) {
+      setMobileOpen(false);
+      requestAnimationFrame(() => onNavigate(route));
+    } else {
+      onNavigate(route);
+    }
+  };
+
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container-wide nav-inner">
         <a
-          href="#home"
+          href="/"
           className="brand-link"
           aria-label="Rajiyin Kaivannam Home"
-          onClick={(e) => handleNavClick(e, 'home', mobileOpen)}
+          onClick={(e) => handleLinkClick(e, '/', mobileOpen)}
         >
           <span className="brand-mark" aria-hidden="true">
             <KolamDiamondMark size={18} />
@@ -98,15 +75,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onAddKolam }) => {
         <nav className="nav-desktop" aria-label="Primary navigation">
           <ul className="nav-list">
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = currentRoute === item.route;
               const Icon = item.icon;
               return (
-                <li key={item.href}>
+                <li key={item.route}>
                   <a
-                    href={item.href}
+                    href={item.route}
                     className={`nav-link ${isActive ? 'is-active' : ''}`}
-                    aria-current={isActive ? 'location' : undefined}
-                    onClick={(e) => handleNavClick(e, item.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, item.route)}
                   >
                     <Icon size={14} strokeWidth={1.7} aria-hidden="true" className="nav-icon" />
                     <span>{item.label}</span>
@@ -155,15 +132,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onAddKolam }) => {
             <div className="container mobile-drawer-inner">
               <ul className="mobile-nav-list">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = activeSection === item.id;
+                  const isActive = currentRoute === item.route;
                   const Icon = item.icon;
                   return (
-                    <li key={item.href}>
+                    <li key={item.route}>
                       <a
-                        href={item.href}
+                        href={item.route}
                         className={`mobile-nav-link ${isActive ? 'is-active' : ''}`}
-                        aria-current={isActive ? 'location' : undefined}
-                        onClick={(e) => handleNavClick(e, item.id, true)}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={(e) => handleLinkClick(e, item.route, true)}
                       >
                         <Icon
                           size={18}

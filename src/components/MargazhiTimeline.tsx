@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Archive, Calendar, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Archive, Calendar, ChevronRight, Heart, X } from 'lucide-react';
 import { isSupabaseConfigured } from '../lib/supabaseClient';
+import type { PublicRoute } from '../lib/router';
 import { listPublishedArtworks } from '../services/artworkService';
 import { listPublishedCollections } from '../services/collectionService';
 import type { ArtworkRow, CollectionRow } from '../types/database';
 import { KolamDiamondMark, KolamMandalaLinework } from './KolamMotif';
 
 interface MargazhiTimelineProps {
-  onAddKolam?: () => void;
+  onNavigate?: (route: PublicRoute) => void;
+  isStandalonePage?: boolean;
 }
 
 interface DynamicCollectionGroup {
@@ -19,7 +21,10 @@ interface DynamicCollectionGroup {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export const MargazhiTimeline: React.FC<MargazhiTimelineProps> = () => {
+export const MargazhiTimeline: React.FC<MargazhiTimelineProps> = ({
+  onNavigate,
+  isStandalonePage = false,
+}) => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [groups, setGroups] = useState<DynamicCollectionGroup[]>([]);
   const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
@@ -103,7 +108,10 @@ export const MargazhiTimeline: React.FC<MargazhiTimelineProps> = () => {
   };
 
   return (
-    <section id="margazhi" className="margazhi-section">
+    <section
+      id="margazhi"
+      className={`margazhi-section ${isStandalonePage ? 'margazhi-section--page' : ''}`}
+    >
       <div className="margazhi-watermark" aria-hidden="true">
         <KolamMandalaLinework size={480} />
       </div>
@@ -118,7 +126,11 @@ export const MargazhiTimeline: React.FC<MargazhiTimelineProps> = () => {
             <p className="section-tamil-sub section-tamil-sub--light tamil-text">
               மார்கழித் தொகுப்புகள்
             </p>
-            <h2 className="section-title section-title--light">Margazhi Collections</h2>
+            {isStandalonePage ? (
+              <h1 className="section-title section-title--light">Margazhi Collections</h1>
+            ) : (
+              <h2 className="section-title section-title--light">Margazhi Collections</h2>
+            )}
           </div>
 
           {groups.length > 1 && (
@@ -217,6 +229,47 @@ export const MargazhiTimeline: React.FC<MargazhiTimelineProps> = () => {
                   </button>
                 </motion.article>
               ))}
+            </div>
+          </div>
+        )}
+
+        {isStandalonePage && onNavigate && (
+          <div className="explore-stage-footer">
+            <div className="explore-dedication-invite">
+              <div className="explore-invite-copy">
+                <span className="ui-label explore-invite-kicker">
+                  <Heart size={12} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Final Gallery Room</span>
+                </span>
+                <p className="explore-invite-tamil tamil-text">அர்ப்பணிப்பு</p>
+                <p className="explore-invite-note">
+                  Continue through the museum to read the dedication written for Raji.
+                </p>
+              </div>
+              <div className="explore-stage-actions">
+                <a
+                  href="/"
+                  className="explore-home-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/');
+                  }}
+                >
+                  <ArrowLeft size={14} strokeWidth={1.8} />
+                  <span>Return to Home</span>
+                </a>
+                <a
+                  href="/dedication"
+                  className="explore-dedication-cta"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/dedication');
+                  }}
+                >
+                  <span>A Dedication to Amma</span>
+                  <ArrowRight size={15} strokeWidth={2} />
+                </a>
+              </div>
             </div>
           </div>
         )}

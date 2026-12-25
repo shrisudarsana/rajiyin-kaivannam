@@ -1,5 +1,23 @@
 {
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/explore",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/explore/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dedication",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dedication/",
+      "destination": "/index.html"
+    }
+  ]
 }
