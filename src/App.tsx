@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { KOLAM_ARTWORKS, KolamArtwork } from './data/kolams';
 import { getRouteTitle, normalizeRoute, PublicRoute } from './lib/router';
-import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MargazhiTimeline } from './components/MargazhiTimeline';
 import { DedicationSection } from './components/DedicationSection';
@@ -62,15 +61,6 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  const openAdminPortal = useCallback(() => {
-    setSelectedArtworkId(null);
-    setAdminOpen(true);
-    if (typeof window !== 'undefined' && window.location.hash !== '#admin') {
-      window.history.pushState(null, '', `${window.location.pathname}#admin`);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   const closeAdminPortal = useCallback(() => {
     setAdminOpen(false);
     if (typeof window !== 'undefined' && window.location.hash === '#admin') {
@@ -118,12 +108,6 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="page-shell page-shell--routed">
-        <Navbar
-          currentRoute={route}
-          onNavigate={navigate}
-          onAddKolam={openAdminPortal}
-        />
-
         <main className="page-main">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

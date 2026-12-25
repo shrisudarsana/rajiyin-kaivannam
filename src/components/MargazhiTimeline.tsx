@@ -266,7 +266,7 @@ export const MargazhiTimeline: React.FC<MargazhiTimelineProps> = ({
                     onNavigate('/dedication');
                   }}
                 >
-                  <span>A Dedication to Amma</span>
+                  <span>Dedication</span>
                   <ArrowRight size={15} strokeWidth={2} />
                 </a>
               </div>

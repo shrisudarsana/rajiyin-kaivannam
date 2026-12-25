@@ -118,7 +118,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onNavigate('/dedication');
               }}
             >
-              A Dedication to Amma
+              Dedication
             </a>
           </motion.div>
         </div>
